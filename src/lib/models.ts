@@ -15,8 +15,8 @@ export interface ModelSpec {
 export const MODELS: ModelSpec[] = [
   {
     id: 'tiny', label: 'LFM2.5 350M', repo: 'LiquidAI/LFM2.5-350M-ONNX', revision: 'main',
-    dataFile: { webgpu: 'model_q4f16.onnx_data', wasm: 'model_quantized.onnx_data' },
-    dtype: { webgpu: 'q4f16', wasm: 'q8' }, approxMB: 255,
+    dataFile: { webgpu: 'model_q4f16.onnx_data', wasm: null },
+    dtype: { webgpu: 'q4f16', wasm: null }, approxMB: 255,
     note: 'Smallest fallback. Expect weak French grammar.',
   },
   {

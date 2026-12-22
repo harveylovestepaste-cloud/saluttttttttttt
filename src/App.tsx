@@ -264,9 +264,9 @@ export default function App() {
           </select>
         </label>
         <p className="muted">{spec(model).note}</p>
-        {gpu && !webgpu && <p className="warn">WebGPU with 16-bit support is not available, so only the small model on the CPU can run.</p>}
+        {gpu && !webgpu && <p className="warn">This browser has no WebGPU with 16-bit support, which every language model here needs. On iPhone, update to iOS 26 or later.</p>}
         {loaded !== model ? (
-          <button disabled={!gpu || busy} onClick={load}>Download and start</button>
+          <button disabled={!gpu || !webgpu || busy} onClick={load}>Download and start</button>
         ) : (
           <button className="secondary" disabled={busy || phase === 'recording'} onClick={release}>Release memory</button>
         )}
