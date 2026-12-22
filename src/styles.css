@@ -1,0 +1,21 @@
+:root { color-scheme: dark; font: 16px/1.45 -apple-system, system-ui, sans-serif; background: #101418; color: #e8ecf1; }
+body { margin: 0; }
+main { max-width: 36rem; margin: 0 auto; padding: max(1rem, env(safe-area-inset-top)) 1rem calc(2rem + env(safe-area-inset-bottom)); }
+h1 { font-size: 1.6rem; margin: .2rem 0 1rem; } h1 small { font-size: .9rem; color: #93a0ae; font-weight: 400; }
+h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
+.card { background: #1a2027; border-radius: 14px; padding: .9rem; margin: 0 0 .8rem; }
+.muted { color: #93a0ae; font-size: .9rem; } .warn { color: #ffb4a8; } .status { color: #7aa2ff; }
+label { display: grid; gap: .3rem; font-weight: 600; }
+select, button { font: inherit; min-height: 48px; border-radius: 12px; border: 0; padding: 0 .9rem; width: 100%; margin-top: .4rem; }
+select { background: #252d37; color: inherit; }
+button { background: #7aa2ff; color: #0b1020; font-weight: 600; touch-action: manipulation; }
+button.secondary { background: #252d37; color: #e8ecf1; }
+button:disabled { opacity: .45; }
+.talk { min-height: 72px; font-size: 1.2rem; margin-bottom: .8rem; } .talk.stop { background: #ff8a7a; }
+.chat p { padding: .6rem .8rem; border-radius: 14px; max-width: 85%; margin: .3rem 0; }
+.chat .user { background: #2b3a63; margin-left: auto; } .chat .assistant { background: #1a2027; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: .2rem .3rem; white-space: nowrap; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; font-size: .9rem; } .pair { display: contents; }
+dt { color: #93a0ae; } dd { margin: 0; }
