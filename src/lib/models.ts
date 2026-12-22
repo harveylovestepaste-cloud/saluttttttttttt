@@ -7,7 +7,7 @@ export interface ModelSpec {
   revision: string;
   /** Weights file under onnx/, downloaded to private file storage in pieces. */
   dataFile: Record<'webgpu' | 'wasm', string | null>;
-  dtype: Record<'webgpu' | 'wasm', 'q4f16' | 'q4' | null>;
+  dtype: Record<'webgpu' | 'wasm', 'q4f16' | 'q8' | null>;
   approxMB: number;
   note: string;
 }
@@ -15,8 +15,8 @@ export interface ModelSpec {
 export const MODELS: ModelSpec[] = [
   {
     id: 'tiny', label: 'LFM2.5 350M', repo: 'LiquidAI/LFM2.5-350M-ONNX', revision: 'main',
-    dataFile: { webgpu: 'model_q4f16.onnx_data', wasm: 'model_q4.onnx_data' },
-    dtype: { webgpu: 'q4f16', wasm: 'q4' }, approxMB: 255,
+    dataFile: { webgpu: 'model_q4f16.onnx_data', wasm: 'model_quantized.onnx_data' },
+    dtype: { webgpu: 'q4f16', wasm: 'q8' }, approxMB: 255,
     note: 'Smallest fallback. Expect weak French grammar.',
   },
   {

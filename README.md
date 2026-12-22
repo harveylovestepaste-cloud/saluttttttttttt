@@ -29,7 +29,7 @@ If the app closes by itself, reopen it. It records which model was busy and stop
 ## Models
 | Choice | Download | Notes |
 |---|---|---|
-| LFM2.5 350M | about 255 MB (294 MB without WebGPU) | fallback; expect weak French |
+| LFM2.5 350M | about 255 MB (510 MB without WebGPU) | fallback; expect weak French |
 | LFM2.5 1.2B | about 760 MB | middle size, added to your list |
 | Qwen3 1.7B | about 1.14 GB | third-party repackage, likely too large for an iPhone tab |
 
