@@ -19,6 +19,7 @@ export class Client {
       };
       const fail = (e: Error) => {
         clearTimeout(timer);
+        this.reject = null; // otherwise stop() rejects first and hides the real error
         this.stop();
         reject(e);
       };
