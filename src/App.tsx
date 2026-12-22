@@ -100,7 +100,7 @@ export default function App() {
       llm.stop();
       asr.stop();
       // A lost connection says nothing about the model, so only remember other failures.
-      if (navigator.onLine && !/download|storage/i.test(e.message)) setResults(state.setResult(model, { error: e.message }));
+      if (navigator.onLine && !/download|storage|space|quota/i.test(e.message)) setResults(state.setResult(model, { error: e.message }));
       setLoaded(null);
       setError(e.message);
       setStatus('');

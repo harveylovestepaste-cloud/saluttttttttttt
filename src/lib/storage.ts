@@ -86,3 +86,12 @@ export async function openWeights(name: string) {
   const d = await dir();
   return (await d.getFileHandle(name)).createSyncAccessHandle();
 }
+
+/** Delete weights from builds the app no longer uses, so they do not fill up the phone. */
+export async function pruneWeights(keep: string[]) {
+  const d = await dir();
+  const wanted = new Set(keep.flatMap((n) => [n, `${n}.ok`]));
+  const stale: string[] = [];
+  for await (const name of (d as any).keys()) if (!wanted.has(name)) stale.push(name);
+  for (const name of stale) await d.removeEntry(name);
+}

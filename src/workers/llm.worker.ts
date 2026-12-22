@@ -2,9 +2,9 @@ import {
   AutoModelForCausalLM, AutoTokenizer, InterruptableStoppingCriteria, TextStreamer,
 } from '@huggingface/transformers';
 import { configure } from '../lib/env';
-import { spec, type ModelId } from '../lib/models';
+import { MODELS, spec, type ModelId } from '../lib/models';
 import type { Msg } from '../lib/prompt';
-import { downloadWeights, lazyBytes, openWeights, weightsName, weightsUrl } from '../lib/storage';
+import { downloadWeights, lazyBytes, openWeights, pruneWeights, weightsName, weightsUrl } from '../lib/storage';
 
 export type LlmIn =
   | { type: 'load'; base: string; model: ModelId; device: 'webgpu' | 'wasm' }
@@ -29,6 +29,11 @@ async function load({ base, model: id, device }: Extract<LlmIn, { type: 'load' }
   const t0 = performance.now();
   const name = weightsName(s.repo, s.revision, dataFile);
   let last = 0;
+  await pruneWeights(
+    MODELS.flatMap((m) =>
+      Object.values(m.dataFile).flatMap((f) => (f ? [weightsName(m.repo, m.revision, f)] : [])),
+    ),
+  );
   await downloadWeights(weightsUrl(s.repo, s.revision, dataFile), name, (loaded, total) => {
     if (performance.now() - last > 200 || loaded === total) {
       last = performance.now();
